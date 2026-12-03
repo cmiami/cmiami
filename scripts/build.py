@@ -138,22 +138,6 @@ def card(index, name, line1, line2, tag, colour, light_bg=False):
 """
 
 
-def rule():
-    W, H = 1200, 56
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="gradient: tottori dunes, effect: mezzotint, grain: 4 px">
-<defs>{gradient("g", STOPS, x2=1, y2=0)}{grain("mezzo", 0.3, seed=4)}<clipPath id="frame"><rect width="{W}" height="{H}" rx="12"/></clipPath></defs>
-<g clip-path="url(#frame)">
-<rect width="{W}" height="{H}" fill="url(#g)"/>
-<rect width="{W}" height="{H}" fill="#fff" opacity="0.2" filter="url(#mezzo)"/>
-<g font-family="{MONO}" font-size="15">
-<text x="24" y="34" fill="{CREAM}">--gradient-tottori-dunes</text>
-<text x="{W - 24}" y="34" fill="{DARK_TEXT}" text-anchor="end">effect mezzotint · grain 4 px</text>
-</g>
-</g>
-</svg>
-"""
-
-
 CARDS = [
     ("brickellstatus", "BrickellStatus", "Advance warning for the Brickell Avenue", "Bridge, on e-paper.", "rust", STOPS[0][1], False),
     ("pelopower", "pelopower", "Peloton power and cadence into Garmin.", "One Bluetooth pairing.", "java", STOPS[1][1], False),
@@ -167,7 +151,6 @@ def main():
     ASSETS.mkdir(exist_ok=True)
     for i, (slug, name, l1, l2, tag, colour, light) in enumerate(CARDS, 1):
         (ASSETS / f"card-{slug}.svg").write_text(card(i, name, l1, l2, tag, colour, light))
-    (ASSETS / "rule.svg").write_text(rule())
     if len(sys.argv) > 1:
         out = ASSETS / (sys.argv[2] if len(sys.argv) > 2 else "hero.svg")
         out.write_text(hero(sys.argv[1]))

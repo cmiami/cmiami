@@ -20,5 +20,3 @@
 <sub><code>DAY JOB</code></sub>
 
 <p><sub>agentic commerce &nbsp;·&nbsp; retail operations &nbsp;·&nbsp; AI product tooling &nbsp;·&nbsp; security</sub></p>
-
-<img src="assets/rule.svg" width="100%" alt="gradient: tottori dunes. effect: mezzotint. grain: 4 px.">
