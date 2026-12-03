@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="cmiami. Product, security champion, former chef, small business owner, customer and data obsessed.">
+<img src="assets/hero.webp" width="100%" alt="cmiami. Product, security champion, former chef, small business owner, customer and data obsessed.">
 
 <br>
 
@@ -19,4 +19,4 @@
 
 <sub><code>DAY JOB</code></sub>
 
-<p><sub>agentic commerce &nbsp;·&nbsp; retail operations &nbsp;·&nbsp; AI product tooling &nbsp;·&nbsp; security</sub></p>
+<p><sub>product &nbsp;·&nbsp; customer &nbsp;·&nbsp; data &nbsp;·&nbsp; infrastructure &nbsp;·&nbsp; security</sub></p>
