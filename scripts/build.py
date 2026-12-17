@@ -1,83 +1,89 @@
-#!/usr/bin/env python3
-"""Builds the project cards for the profile README.
+"""Draw project icons with uv run --with pillow scripts/build.py."""
 
-    python3 scripts/build.py
-
-The hero is rendered separately by scripts/scene.py.
-"""
 from pathlib import Path
+
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-STOPS = [(0, "#1A2B4A"), (25, "#476285"), (50, "#B2B4AF"), (75, "#CCA371"), (100, "#A9733F")]
-# Lifted versions of the same stops, used for ink on a dark ground.
-INK = [(0, "#7F9CC4"), (30, "#C9D3DC"), (55, "#EFE6D2"), (80, "#F1CB90"), (100, "#D9995A")]
+INK = [
+    (0, "#7F9CC4"),
+    (30, "#C9D3DC"),
+    (55, "#EFE6D2"),
+    (80, "#F1CB90"),
+    (100, "#D9995A"),
+]
 NIGHT = "#0F1A2E"
 CREAM = "#F6E7C8"
-DARK_TEXT = "#141C2B"
-
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
-SANS = "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif"
+GOLD, CORAL, AQUA, BLUE = "#ffbe65", "#ff8168", "#74dfdc", "#859fc5"
 
 
+def brickellstatus(d):
+    d.ellipse((13, 6, 23, 16), GOLD)
+    d.rectangle((12, 13, 24, 16), NIGHT)
+    for side in (-1, 1):
+        x = 18 + 11 * side
+        d.rectangle((x - 1, 19, x + 1, 24), AQUA)
+        d.line((x, 19, x - 6 * side, 11), CREAM, 2)
+        d.line((x, 19, x + 4 * side, 19), AQUA, 2)
+    d.polygon([(14, 22), (18, 15), (18, 22)], CREAM)
+    d.line((14, 24, 22, 24), CORAL)
+    for i in range(3):
+        d.line((5 + i * 9, 27, 11 + i * 9, 27), BLUE)
 
-def gradient(id_, stops, x2=0, y2=1):
-    rows = "".join(f'<stop offset="{o}%" stop-color="{c}"/>' for o, c in stops)
-    return f'<linearGradient id="{id_}" x1="0" y1="0" x2="{x2}" y2="{y2}">{rows}</linearGradient>'
+
+def pelopower(d):
+    d.ellipse((5, 5, 30, 30), outline=CORAL, width=2)
+    d.ellipse((9, 9, 26, 26), outline=BLUE)
+    d.polygon([(20, 7), (11, 19), (17, 19), (15, 28), (25, 15), (19, 15)], GOLD)
 
 
-def grain(id_, freq=0.3, seed=7):
-    """Mezzotint: fractal noise thresholded into hard light flecks."""
-    return (
-        f'<filter id="{id_}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
-        f'<feTurbulence type="fractalNoise" baseFrequency="{freq}" numOctaves="1" seed="{seed}"/>'
-        '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  22 0 0 0 -13.4" result="flecks"/>'
-        '<feComposite in="SourceGraphic" in2="flecks" operator="in"/>'
-        "</filter>"
+def mercs(d):
+    d.polygon(
+        [
+            (4, 25),
+            (7, 13),
+            (11, 10),
+            (24, 10),
+            (28, 13),
+            (31, 25),
+            (28, 27),
+            (23, 22),
+            (12, 22),
+            (7, 27),
+        ],
+        CREAM,
     )
+    d.rectangle((9, 15, 15, 17), NIGHT)
+    d.rectangle((11, 13, 13, 19), NIGHT)
+    d.rectangle((22, 16, 24, 18), CORAL)
+    d.rectangle((25, 13, 27, 15), BLUE)
+    d.line((16, 12, 20, 12), GOLD)
 
 
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;")
+def librepods(d):
+    for x, y, side in ((11, 8, 1), (24, 13, -1)):
+        d.ellipse((x - 5, y, x + 5, y + 9), CREAM)
+        d.rectangle((x - 1, y + 6, x + 1, y + 16), CREAM)
+        d.line((x - 1, y + 16, x + 1, y + 16), AQUA)
+        d.line((x + 3 * side, y + 3, x + 3 * side, y + 6), NIGHT, 2)
 
 
-def card(index, name, line1, line2, tag, colour, light_bg=False):
-    W, H = 600, 240
-    fg = DARK_TEXT if light_bg else CREAM
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(name)}: {esc(line1)} {esc(line2)}">
-<defs>{grain("mezzo", 0.2, seed=index * 5 + 2)}<clipPath id="frame"><rect width="{W}" height="{H}" rx="12"/></clipPath>
-<linearGradient id="dens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0.3"/></linearGradient></defs>
-<g clip-path="url(#frame)">
-<rect width="{W}" height="{H}" fill="{colour}"/>
-<rect width="{W}" height="{H}" fill="url(#dens)" filter="url(#mezzo)"/>
-<g font-family="{MONO}" fill="{fg}">
-<text x="28" y="44" font-size="17" font-weight="700">{index:02d}<tspan opacity="0.5" font-weight="400">/05</tspan></text>
-<rect x="{W - 28 - len(tag) * 9.4 - 30}" y="21" width="{len(tag) * 9.4 + 30}" height="34" rx="17" fill="none" stroke="{fg}" stroke-opacity="0.55"/>
-<text x="{W - 28 - (len(tag) * 9.4 + 30) / 2}" y="43" font-size="15" text-anchor="middle">{esc(tag)}</text>
-<text x="28" y="186" font-size="16" opacity="0.88">{esc(line1)}</text>
-<text x="28" y="210" font-size="16" opacity="0.88">{esc(line2)}</text>
-</g>
-<text x="26" y="142" font-family="{SANS}" font-size="50" font-weight="500" letter-spacing="-1.5" fill="{fg}">{esc(name)}</text>
-</g>
-</svg>
-"""
-
-
-CARDS = [
-    ("brickellstatus", "BrickellStatus", "Advance warning for the Brickell Avenue", "Bridge, on e-paper.", "rust", STOPS[0][1], False),
-    ("pelopower", "pelopower", "Peloton power and cadence into Garmin.", "One Bluetooth pairing.", "java", STOPS[1][1], False),
-    ("mercs", "mercs-playtest", "Playtest builds for Mercs.", "WebGL.", "game", STOPS[2][1], True),
-    ("librepods", "librepods", "AirPods, off the leash.", "Fork.", "kotlin", STOPS[3][1], True),
-    ("goose", "goose", "Self-hosted WHOOP biometrics.", "Fork.", "rust", STOPS[4][1], False),
-]
-
-
-def main():
-    ASSETS.mkdir(exist_ok=True)
-    for i, (slug, name, l1, l2, tag, colour, light) in enumerate(CARDS, 1):
-        (ASSETS / f"card-{slug}.svg").write_text(card(i, name, l1, l2, tag, colour, light))
+def goose(d):
+    d.arc((6, 6, 29, 29), 25, 155, BLUE, 2)
+    d.arc((6, 6, 29, 29), 205, 335, BLUE, 2)
+    d.line(
+        [(3, 18), (11, 18), (14, 13), (18, 24), (21, 10), (24, 18), (32, 18)], AQUA, 2
+    )
+    d.rectangle((30, 17, 32, 19), CORAL)
 
 
 if __name__ == "__main__":
-    main()
+    ASSETS.mkdir(exist_ok=True)
+    for icon in (brickellstatus, pelopower, mercs, librepods, goose):
+        image = Image.new("RGB", (36, 36), NIGHT)
+        icon(ImageDraw.Draw(image))
+        image.resize((108, 108), Image.Resampling.NEAREST).save(
+            ASSETS / f"{icon.__name__}.png"
+        )

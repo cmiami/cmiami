@@ -1,22 +1,34 @@
-<img src="assets/hero.webp" width="100%" alt="cmiami. Product, security champion, former chef, small business owner, customer and data obsessed.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.png">
+  <img src="assets/hero.webp" width="100%" alt="A spark arcs from a figure’s head to the keyboard. On the monitor, a sailboat passes through a drawbridge before a terminal types ox run br and scrolls through the output.">
+</picture>
 
-<br>
+<sub>Product · Security champion · Former chef · Small business owner · Customer + data obsessed</sub>
 
-<sub><code>BUILDING</code></sub>
+### Building
 
-<p>
-<a href="https://github.com/cmiami/BrickellStatus"><img src="assets/card-brickellstatus.svg" width="32.6%" alt="BrickellStatus. Advance warning for the Brickell Avenue Bridge, on e-paper. Rust."></a>
-<a href="https://github.com/cmiami/pelopower"><img src="assets/card-pelopower.svg" width="32.6%" alt="pelopower. Peloton power and cadence into Garmin. One Bluetooth pairing. Java."></a>
-<a href="https://github.com/cmiami/mercs-playtest"><img src="assets/card-mercs.svg" width="32.6%" alt="mercs-playtest. Playtest builds for Mercs. WebGL."></a>
-</p>
+<a href="https://github.com/cmiami/BrickellStatus"><img align="left" width="44" src="assets/brickellstatus.png" alt=""></a>
+**[BrickellStatus](https://github.com/cmiami/BrickellStatus)** &nbsp; <sub>Rust</sub><br>
+Advance warning for the Brickell Avenue Bridge, on e-paper.
 
-<sub><code>TINKERING</code></sub>
+<a href="https://github.com/cmiami/pelopower"><img align="left" width="44" src="assets/pelopower.png" alt=""></a>
+**[pelopower](https://github.com/cmiami/pelopower)** &nbsp; <sub>Java</sub><br>
+Peloton power and cadence into Garmin. One Bluetooth pairing.
 
-<p>
-<a href="https://github.com/cmiami/librepods"><img src="assets/card-librepods.svg" width="32.6%" alt="librepods. AirPods, off the leash. Kotlin fork."></a>
-<a href="https://github.com/cmiami/goose"><img src="assets/card-goose.svg" width="32.6%" alt="goose. Self-hosted WHOOP biometrics. Rust fork."></a>
-</p>
+<a href="https://github.com/cmiami/mercs-playtest"><img align="left" width="44" src="assets/mercs.png" alt=""></a>
+**[mercs-playtest](https://github.com/cmiami/mercs-playtest)** &nbsp; <sub>WebGL</sub><br>
+Playtest builds for Mercs.
 
-<sub><code>DAY JOB</code></sub>
+### Tinkering
 
-<p><sub>product &nbsp;·&nbsp; customer &nbsp;·&nbsp; data &nbsp;·&nbsp; infrastructure &nbsp;·&nbsp; security</sub></p>
+<a href="https://github.com/cmiami/librepods"><img align="left" width="44" src="assets/librepods.png" alt=""></a>
+**[librepods](https://github.com/cmiami/librepods)** &nbsp; <sub>Kotlin fork</sub><br>
+AirPods, off the leash.
+
+<a href="https://github.com/cmiami/goose"><img align="left" width="44" src="assets/goose.png" alt=""></a>
+**[goose](https://github.com/cmiami/goose)** &nbsp; <sub>Rust fork</sub><br>
+Self-hosted WHOOP biometrics.
+
+### Day job
+
+Product · Customer · Data · Infrastructure · Security
