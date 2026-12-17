@@ -15,6 +15,10 @@ Advance warning for the Brickell Avenue Bridge, on e-paper.
 **[Oxtun](https://github.com/cmiami/oxtun)** &nbsp; <sub>Swift · Rust</sub><br>
 A native WireGuard client for macOS.
 
+<a href="https://github.com/cmiami/qwen4-forge"><img align="left" width="44" src="assets/qwen4-forge.png" alt=""></a>
+**[qwen4-forge](https://github.com/cmiami/qwen4-forge)** &nbsp; <sub>Python · MLX</sub><br>
+Four Qwen4 quantizations for Apple Silicon. [Benchmarks](https://cmiami.github.io/qwen4-forge/)
+
 <a href="https://github.com/cmiami/pelopower"><img align="left" width="44" src="assets/pelopower.png" alt=""></a>
 **[pelopower](https://github.com/cmiami/pelopower)** &nbsp; <sub>Java</sub><br>
 Peloton power and cadence into Garmin. One Bluetooth pairing.

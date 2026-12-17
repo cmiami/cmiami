@@ -40,6 +40,29 @@ def oxtun(d):
     d.ellipse((22, 13, 26, 17), GOLD)
 
 
+def qwen4_forge(d):
+    for pin in (11, 15, 19, 23):
+        d.rectangle((pin, 4, pin + 1, 31), BLUE)
+        d.rectangle((4, pin, 31, pin + 1), BLUE)
+    d.rectangle((7, 7, 28, 28), NIGHT, outline=AQUA, width=2)
+    d.polygon(
+        [
+            (12, 21),
+            (13, 16),
+            (15, 18),
+            (18, 10),
+            (21, 17),
+            (23, 15),
+            (24, 21),
+            (21, 25),
+            (15, 25),
+        ],
+        CORAL,
+    )
+    d.polygon([(15, 23), (18, 16), (21, 23), (19, 25), (17, 25)], GOLD)
+    d.rectangle((17, 22, 19, 24), CREAM)
+
+
 def pelopower(d):
     d.ellipse((5, 5, 30, 30), outline=CORAL, width=2)
     d.ellipse((9, 9, 26, 26), outline=BLUE)
@@ -88,9 +111,16 @@ def goose(d):
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
-    for icon in (brickellstatus, oxtun, pelopower, mercs, librepods, goose):
+    for icon in (
+        brickellstatus,
+        oxtun,
+        qwen4_forge,
+        pelopower,
+        mercs,
+        librepods,
+        goose,
+    ):
         image = Image.new("RGB", (36, 36), NIGHT)
         icon(ImageDraw.Draw(image))
-        image.resize((108, 108), Image.Resampling.NEAREST).save(
-            ASSETS / f"{icon.__name__}.png"
-        )
+        slug = icon.__name__.replace("_", "-")
+        image.resize((108, 108), Image.Resampling.NEAREST).save(ASSETS / f"{slug}.png")
