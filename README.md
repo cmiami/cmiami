@@ -11,8 +11,8 @@
 **[BrickellStatus](https://github.com/cmiami/BrickellStatus)** &nbsp; <sub>Rust</sub><br>
 Advance warning for the Brickell Avenue Bridge, on e-paper.
 
-<a href="https://oxtun.com/"><img align="left" width="44" src="assets/oxtun.png" alt=""></a>
-**[Oxtun](https://oxtun.com/)** &nbsp; <sub>Swift · Rust</sub><br>
+<a href="https://github.com/cmiami/oxtun"><img align="left" width="44" src="assets/oxtun.png" alt=""></a>
+**[Oxtun](https://github.com/cmiami/oxtun)** &nbsp; <sub>Swift · Rust</sub><br>
 A native WireGuard client for macOS.
 
 <a href="https://github.com/cmiami/pelopower"><img align="left" width="44" src="assets/pelopower.png" alt=""></a>
