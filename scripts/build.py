@@ -33,6 +33,13 @@ def brickellstatus(d):
         d.line((5 + i * 9, 27, 11 + i * 9, 27), BLUE)
 
 
+def oxtun(d):
+    d.ellipse((4, 4, 31, 31), "#a6d0ff")
+    d.ellipse((13, 6, 30, 23), "#2f74e4")
+    d.ellipse((19, 10, 29, 20), NIGHT)
+    d.ellipse((22, 13, 26, 17), GOLD)
+
+
 def pelopower(d):
     d.ellipse((5, 5, 30, 30), outline=CORAL, width=2)
     d.ellipse((9, 9, 26, 26), outline=BLUE)
@@ -81,7 +88,7 @@ def goose(d):
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
-    for icon in (brickellstatus, pelopower, mercs, librepods, goose):
+    for icon in (brickellstatus, oxtun, pelopower, mercs, librepods, goose):
         image = Image.new("RGB", (36, 36), NIGHT)
         icon(ImageDraw.Draw(image))
         image.resize((108, 108), Image.Resampling.NEAREST).save(

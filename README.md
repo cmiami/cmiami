@@ -11,6 +11,10 @@
 **[BrickellStatus](https://github.com/cmiami/BrickellStatus)** &nbsp; <sub>Rust</sub><br>
 Advance warning for the Brickell Avenue Bridge, on e-paper.
 
+<a href="https://oxtun.com/"><img align="left" width="44" src="assets/oxtun.png" alt=""></a>
+**[Oxtun](https://oxtun.com/)** &nbsp; <sub>Swift · Rust</sub><br>
+A native WireGuard client for macOS.
+
 <a href="https://github.com/cmiami/pelopower"><img align="left" width="44" src="assets/pelopower.png" alt=""></a>
 **[pelopower](https://github.com/cmiami/pelopower)** &nbsp; <sub>Java</sub><br>
 Peloton power and cadence into Garmin. One Bluetooth pairing.
